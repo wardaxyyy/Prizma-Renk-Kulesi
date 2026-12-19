@@ -63,15 +63,16 @@ açar. Testereye çarparsa testereyi yok eder.
 
 ## Kurulum ve çalıştırma
 
-**Gereken:** Unity **6000.5.9f1** (ders reposuyla aynı sürüm), Unity Hub.
+**Gereken:** Unity **6000.7.1f1** ve Unity Hub. Proje 6000.5.9f1 (ders reposunun sürümü) ile başladı ve 6000.7.1f1'de
+test edildi. Daha eski bir Unity 6 sürümüyle açarken Unity sürüm uyarısı verebilir.
 
 1. Repoyu klonlayın ve klasörü Unity Hub'da **Add project from disk** ile açın.
    İlk açılışta Unity paketleri indirir ve `Library/` klasörünü oluşturur; birkaç dakika sürebilir.
-2. **Window → TextMeshPro → Import TMP Essential Resources** menüsünü çalıştırın (TMP yazı tipleri için).
-3. Üst menüden **Prizma → Oyunu Kur (Sahneler + Prefablar)** seçin.
-   Bu araç şunları oluşturur: `Enemy` tag'i, `Ground` katmanı, prefablar, Animator, fizik materyali, zemin tile'ı,
-   `AnaMenu` ve `Oyun` sahneleri ve Build Settings.
-4. Açılan `Assets/Scenes/AnaMenu` sahnesinde **Play**'e basın.
+2. `Assets/Scenes/AnaMenu` sahnesini açıp **Play**'e basın.
+
+Sahneler, prefablar ve TMP Essentials repoda hazır gelir. Bunları sıfırdan üretmek isterseniz üst menüden
+**Prizma → Oyunu Kur (Sahneler + Prefablar)** seçin. Bu araç şunları oluşturur: `Enemy` tag'i, `Ground` katmanı,
+prefablar, Animator, fizik materyali, zemin tile'ı, `AnaMenu` ve `Oyun` sahneleri ve Build Settings.
 
 > Kurulumdan sonra oluşan sahneler, prefablar ve `.meta` dosyaları normal Unity asset'leridir.
 > Inspector'dan düzenleyebilir ve repoya commitleyebilirsiniz. Kurulum aracını yeniden çalıştırmak bu asset'leri
@@ -79,6 +80,19 @@ açar. Testereye çarparsa testereyi yok eder.
 
 **Build almak için:** File → Build Profiles → Windows → Build. Sahne sırası kurulum aracında ayarlanır:
 0 = AnaMenu, 1 = Oyun.
+
+## Otomatik test
+
+`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 22 kontrol çalıştırır:
+zemine iniş, zıplama yüksekliği, renk kuralı, damla puanları, eksi skor cezası, boya topu, testere, zıplama pedi,
+ekran sarma, duraklatma ve kazanma. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
+Komut satırından (Unity kapalıyken) çalıştırmak için:
+
+```powershell
+& "C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe" -batchmode -projectPath . -executeMethod PrizmaSmokeTest.RunFromCommandLine -logFile smoke.log
+```
+
+Çıkış kodu 0 ise tüm kontroller geçmiştir.
 
 ## Proje yapısı
 

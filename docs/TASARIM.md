@@ -4,7 +4,7 @@
 | | |
 |---|---|
 | Tür | 2D dikey platform / beceri |
-| Platform | Windows (Unity 6000.5.9f1) |
+| Platform | Windows (Unity 6000.7.1f1) |
 | Oturum süresi | ~2 dakika |
 | Hedef | Süre bitmeden kulenin tepesindeki prizmaya ulaşmak, en yüksek skoru yapmak |
 
