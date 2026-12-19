@@ -17,6 +17,18 @@ public class SmokeTestRunner : MonoBehaviour
     readonly List<string> failures = new List<string>();
     int passed;
 
+    // Test coroutine'i istisna atarsa durur ve Finish hiç çağrılmaz: istisnayı yakalayıp testi hemen bitir
+    void OnEnable() => Application.logMessageReceived += OnLog;
+    void OnDisable() => Application.logMessageReceived -= OnLog;
+
+    void OnLog(string message, string stackTrace, LogType type)
+    {
+        if (type != LogType.Exception) return;
+        failures.Add("İstisna: " + message);
+        StopAllCoroutines();
+        Finish();
+    }
+
     void Check(bool condition, string name, string detail = "")
     {
         if (condition) { passed++; Debug.Log($"[SMOKE] PASS  {name}"); }
@@ -46,6 +58,9 @@ public class SmokeTestRunner : MonoBehaviour
         Check(FindObjectsByType<Checkpoint>(FindObjectsSortMode.None).Length == 4, "4 kontrol noktası var");
         GoalPrism goal = FindFirstObjectByType<GoalPrism>();
         Check(goal != null, "Hedef prizma var");
+        // Önceki koşudan rekor yükseklik kaldıysa çizgi çizilmiş olmalı (ilk koşuda anahtar yoktur)
+        if (GameManager.GetBestHeight() > player.position.y + 1f)
+            Check(GameObject.Find(RecordLine.ObjectName) != null, "Rekor yükseklik çizgisi çizilir");
         // Zıplama pedleri de basamaktır: boşluk hesabına katılır
         List<float> steps = platforms.Select(p => p.transform.position.y)
             .Concat(FindObjectsByType<BouncePad>(FindObjectsSortMode.None).Select(b => b.transform.position.y))
@@ -200,10 +215,13 @@ public class SmokeTestRunner : MonoBehaviour
 
         // --- Kazanma
         PlayerPrefs.DeleteKey(GameManager.HighScoreKey);
+        float goalY = goal.transform.position.y; // prizma toplanınca yok edilir
         Teleport(rb, goal.transform.position);
         yield return new WaitForSecondsRealtime(0.5f);
         Check(gm.State == GameState.Won && gm.winPanel.activeSelf, "Prizmaya dokununca kazanır");
         Check(GameManager.GetHighScore() == gm.Score && gm.Score > 0, "En yüksek skor kaydedilir", $"({GameManager.GetHighScore()})");
+        Check(gm.winText.text.Contains("Damla:") && gm.winText.text.Contains("En uzun kombo:"), "Oyun sonu istatistikleri gösterilir", $"({gm.winText.text.Replace('\n', ' ')})");
+        Check(GameManager.GetBestHeight() >= goalY - 1f, "Rekor yükseklik kaydedilir", $"({GameManager.GetBestHeight():F1})");
         Shot("04_kazanma", true);
 
         Finish();

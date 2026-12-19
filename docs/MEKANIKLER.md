@@ -192,6 +192,15 @@ ile hesaplanır; her ekran oranında doğru çalışır.
   (`(int)ShapeType × çarpan`) aynı kalır. Görüntü `Color.HSVToRGB(Mathf.Repeat(Time.time * 0.8, 1), ...)` ile renk
   çarkında döner.
 
+## 16. Oyun sonu istatistikleri ve rekor çizgisi (ders dışı ek)
+
+- `GameManager.RegisterDrop` yakalanan ve doğru damla sayısını, en uzun komboyu tutar. `EndGame` özete
+  `<size=75%>` zengin metinle tek satırlık istatistik ekler: doğru damla oranı, en uzun kombo, kule yüzdesi.
+- Oyuncunun ulaştığı en yüksek `y` her karede izlenir. Oyun bitince öncekinden yüksekse
+  `PlayerPrefs.SetFloat("EnYuksekKule")` ile saklanır (skor için `SetInt` kullanılıyordu, aynı API).
+- Sonraki oyunda `RecordLine.Spawn` o yüksekliğe ekran genişliğinde altın bir çizgi ve dünya uzayında
+  `TextMeshPro` "REKOR" etiketi çizer. Oyuncu çizgiyi geçince ses ve "Rekor yükseklik!" yazısı çıkar (bir kez).
+
 ---
 
 ## Sunumda gelebilecek sorular

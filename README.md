@@ -33,6 +33,7 @@ açar. Testereye çarparsa testereyi yok eder.
 | **Platformla damla arasında seçim** | Damla puanı yakalandığı anda, oyuncunun **o anki** rengine göre hesaplanır. Platform için seçilen renk, damla için yanlış renk olabilir. |
 | **Renk değiştiren platformlar** | Kulenin üst kısmında bazı platformlar 2,5-4 sn'de bir sıradaki renge geçer. Geçişten 0,6 sn önce yanıp söner; oyuncu kendi rengini zamanında uydurmazsa platform altından kaybolur. Olasılık yükseklikle artar. |
 | **Gökkuşağı damlası** | %6 olasılıkla düşen, rengi sürekli değişen damla. Oyuncunun her rengine uyar: puan, boya ve kombo "doğru damla" gibi işler. |
+| **Rekor çizgisi** | Kulede önceki oyunlarda ulaşılan en yüksek nokta yarı saydam altın bir çizgiyle gösterilir. Geçince "Rekor yükseklik!" yazısı çıkar. |
 | **Dünyayı boyamak** | Boya topu `IPaintable` arayüzüyle çalışır. Platform yeniden boyanır (kendi yolunu açarsın), testere yok olur. |
 | **Her oyunda yeni kule** | `TowerGenerator` kuleyi her oyunda prosedürel olarak üretir ve kuleyi geçilebilir tutan kurallar uygular. |
 | **Kodla sentezlenen ses** | Projede ses dosyası yok. `Sfx` 12 efekti (zıplama, renk, doğru/yanlış damla, atış, sıçrama, hasar, süre uyarısı, kazanma...) ve Am-F-C-G arpejli arka plan müziğini kare/sinüs/üçgen dalga ve gürültüden örnek örnek üretir. |
@@ -61,6 +62,7 @@ açar. Testereye çarparsa testereyi yok eder.
 - **Gökkuşağı damlası:** her renge uyar, komboyu sürdürür.
 - **Renk değiştiren platform:** parlayarak nabız atar, renk değişmeden önce yanıp söner. Boyanırsa yeni renginde
   tam bir tur kalır.
+- **Oyun sonu istatistikleri:** doğru damla oranı, en uzun kombo ve ulaşılan kule yüzdesi.
 - **Son 10 saniye:** her saniye uyarı sesi çalar.
 - **Skor eksiye düşerse** skor 0'a çekilir ve **1 can** gider. (Ders örneğindeki "skor < 0 ise oyun biter"
   kuralının yumuşatılmış hali.)
@@ -69,7 +71,7 @@ açar. Testereye çarparsa testereyi yok eder.
 - **Zıplama pedi (sarı):** yukarı fırlatır.
 - **Kazanma:** prizmaya dokun. Kalan her saniye **+10 puan** bonus verir.
 - **Kaybetme:** süre biter ya da can kalmaz.
-- En yüksek skor `PlayerPrefs` ile saklanır.
+- En yüksek skor ve en yüksek kule noktası `PlayerPrefs` ile saklanır.
 - **Zorluk eğrisi:** yükseldikçe damlalar sıklaşır ve hızlanır, testere çıkma olasılığı artar.
 
 ## Kurulum ve çalıştırma
@@ -100,9 +102,9 @@ prefablar, Animator, fizik materyali, zemin tile'ı, `AnaMenu` ve `Oyun` sahnele
 
 ## Otomatik test
 
-`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 29 kontrol çalıştırır:
+`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 32 kontrol çalıştırır:
 zemine iniş, zıplama yüksekliği, renk kuralı, damla puanları, eksi skor cezası, boya topu, testere, zıplama pedi,
-ekran sarma, duraklatma, kazanma, parçacık/puan yazısı, kombo, renk değiştiren platform, gökkuşağı damlası, ses sentezi ve müzik. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
+ekran sarma, duraklatma, kazanma, parçacık/puan yazısı, kombo, renk değiştiren platform, gökkuşağı damlası, oyun sonu istatistikleri, rekor yükseklik, ses sentezi ve müzik. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
 Komut satırından (Unity kapalıyken) çalıştırmak için:
 
 ```powershell
