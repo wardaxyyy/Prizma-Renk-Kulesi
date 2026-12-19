@@ -25,6 +25,7 @@ public class MenuManager : MonoBehaviour
     {
         DifficultySettings.Current = DifficultySettings.Next(DifficultySettings.Current);
         RefreshDifficulty();
+        RefreshHighScore(); // rekor seçili zorluğa aittir
     }
 
     void RefreshDifficulty()
@@ -44,7 +45,9 @@ public class MenuManager : MonoBehaviour
 
     public void ResetHighScore()
     {
-        PlayerPrefs.DeleteKey(GameManager.HighScoreKey);
+        foreach (Difficulty difficulty in System.Enum.GetValues(typeof(Difficulty)))
+            PlayerPrefs.DeleteKey(GameManager.HighScoreKeyFor(difficulty));
+        PlayerPrefs.DeleteKey(GameManager.BestHeightKey);
         PlayerPrefs.Save();
         RefreshHighScore();
     }
@@ -59,6 +62,6 @@ public class MenuManager : MonoBehaviour
 
     void RefreshHighScore()
     {
-        highScoreText.text = $"En Yüksek Skor: {GameManager.GetHighScore()}";
+        highScoreText.text = $"En Yüksek Skor ({DifficultySettings.ToTurkish(DifficultySettings.Current)}): {GameManager.GetHighScore()}";
     }
 }

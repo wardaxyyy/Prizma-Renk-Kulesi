@@ -12,7 +12,7 @@ public enum GameState { Playing, Paused, GameOver, Won }
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
-    public const string HighScoreKey = "EnYuksekSkor";
+    public const string HighScoreKey = "EnYuksekSkor"; // Normal zorluk (önceki sürümlerle aynı anahtar)
     public const string BestHeightKey = "EnYuksekKule";
 
     [Header("Kurallar")]
@@ -69,7 +69,11 @@ public class GameManager : MonoBehaviour
     float bestHeight;          // önceki oyunlardan kalan rekor yükseklik
     bool passedBestHeight;
 
-    public static int GetHighScore() => PlayerPrefs.GetInt(HighScoreKey, 0);
+    /// <summary>Her zorluğun rekoru ayrı tutulur: Kolay'da yapılan skor Zor rekoruyla yarışmaz.</summary>
+    public static string HighScoreKeyFor(Difficulty difficulty) =>
+        difficulty == Difficulty.Normal ? HighScoreKey : HighScoreKey + "_" + difficulty;
+
+    public static int GetHighScore() => PlayerPrefs.GetInt(HighScoreKeyFor(DifficultySettings.Current), 0);
     public static float GetBestHeight() => PlayerPrefs.GetFloat(BestHeightKey, float.NegativeInfinity);
 
     void Awake()
@@ -205,7 +209,7 @@ public class GameManager : MonoBehaviour
         bool newRecord = Score > GetHighScore();
         if (newRecord)
         {
-            PlayerPrefs.SetInt(HighScoreKey, Score);
+            PlayerPrefs.SetInt(HighScoreKeyFor(DifficultySettings.Current), Score);
             PlayerPrefs.Save();
         }
 
