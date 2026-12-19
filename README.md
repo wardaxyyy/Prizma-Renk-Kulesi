@@ -31,6 +31,8 @@ açar. Testereye çarparsa testereyi yok eder.
 |---|---|
 | **Renge göre katılaşan platformlar** | Platform, oyuncunun rengi kendi rengini tutmuyorsa `Physics2D.IgnoreCollision` ile oyuncu için "hayalet" olur ve yarı saydam görünür. Renk değiştiği an bütün kule yeniden hesaplanır. |
 | **Platformla damla arasında seçim** | Damla puanı yakalandığı anda, oyuncunun **o anki** rengine göre hesaplanır. Platform için seçilen renk, damla için yanlış renk olabilir. |
+| **Renk değiştiren platformlar** | Kulenin üst kısmında bazı platformlar 2,5-4 sn'de bir sıradaki renge geçer. Geçişten 0,6 sn önce yanıp söner; oyuncu kendi rengini zamanında uydurmazsa platform altından kaybolur. Olasılık yükseklikle artar. |
+| **Gökkuşağı damlası** | %6 olasılıkla düşen, rengi sürekli değişen damla. Oyuncunun her rengine uyar: puan, boya ve kombo "doğru damla" gibi işler. |
 | **Dünyayı boyamak** | Boya topu `IPaintable` arayüzüyle çalışır. Platform yeniden boyanır (kendi yolunu açarsın), testere yok olur. |
 | **Her oyunda yeni kule** | `TowerGenerator` kuleyi her oyunda prosedürel olarak üretir ve kuleyi geçilebilir tutan kurallar uygular. |
 | **Kodla sentezlenen ses** | Projede ses dosyası yok. `Sfx` 12 efekti (zıplama, renk, doğru/yanlış damla, atış, sıçrama, hasar, süre uyarısı, kazanma...) ve Am-F-C-G arpejli arka plan müziğini kare/sinüs/üçgen dalga ve gürültüden örnek örnek üretir. |
@@ -56,6 +58,9 @@ açar. Testereye çarparsa testereyi yok eder.
   Rengi tutan damla ayrıca **+1 boya** verir.
 - **Kombo:** art arda yakalanan doğru damlalar kazancı katlar: 1-3. damla x1, 4-6. damla **x2**, 7. damladan
   itibaren **x3**. Yanlış damla ya da can kaybı komboyu sıfırlar. Ceza puanları katlanmaz.
+- **Gökkuşağı damlası:** her renge uyar, komboyu sürdürür.
+- **Renk değiştiren platform:** parlayarak nabız atar, renk değişmeden önce yanıp söner. Boyanırsa yeni renginde
+  tam bir tur kalır.
 - **Son 10 saniye:** her saniye uyarı sesi çalar.
 - **Skor eksiye düşerse** skor 0'a çekilir ve **1 can** gider. (Ders örneğindeki "skor < 0 ise oyun biter"
   kuralının yumuşatılmış hali.)
@@ -95,9 +100,9 @@ prefablar, Animator, fizik materyali, zemin tile'ı, `AnaMenu` ve `Oyun` sahnele
 
 ## Otomatik test
 
-`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 27 kontrol çalıştırır:
+`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 29 kontrol çalıştırır:
 zemine iniş, zıplama yüksekliği, renk kuralı, damla puanları, eksi skor cezası, boya topu, testere, zıplama pedi,
-ekran sarma, duraklatma, kazanma, parçacık/puan yazısı, kombo, ses sentezi ve müzik. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
+ekran sarma, duraklatma, kazanma, parçacık/puan yazısı, kombo, renk değiştiren platform, gökkuşağı damlası, ses sentezi ve müzik. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
 Komut satırından (Unity kapalıyken) çalıştırmak için:
 
 ```powershell

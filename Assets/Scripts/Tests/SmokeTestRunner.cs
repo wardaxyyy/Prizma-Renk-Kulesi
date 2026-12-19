@@ -78,6 +78,14 @@ public class SmokeTestRunner : MonoBehaviour
         yield return new WaitForSeconds(1.2f);
         Check(player.position.y < platY, "Farklı renkteki platformdan düşer", $"(y={player.position.y:F2}, plat={platY:F2})");
 
+        // --- Renk değiştiren platform
+        ColorType before = colored.PlatformColor;
+        colored.SetCycling(0.3f);
+        yield return new WaitForSeconds(0.45f);
+        Check(colored.PlatformColor == (ColorType)(((int)before + 1) % 3), "Renk değiştiren platform sıradaki renge geçer", $"({before}->{colored.PlatformColor})");
+        colored.SetCycling(0f);
+        colored.SetColor(before); // sonraki damla testleri bu rengi "yanlış renk" olarak kullanır
+
         // --- Damla puanı
         int score0 = gm.Score, ammo0 = gm.Ammo;
         SpawnDropOnPlayer(spawner.objects.First(d => d.shapeType == ShapeType.Ucgen), pc.Current, player);
@@ -103,6 +111,14 @@ public class SmokeTestRunner : MonoBehaviour
             yield return new WaitForSeconds(0.15f);
         }
         Check(gm.Combo == 4 && gm.ComboMultiplier == 2 && gm.Score == score0 + 10, "Kombo: 4. doğru damla x2 puan verir", $"(kombo {gm.Combo}, skor {score0}->{gm.Score})");
+
+        // --- Gökkuşağı damlası: oyuncunun renginden farklı renkte olsa da doğru sayılır (üçgen 3 x 2 x kombo x2 = +12)
+        score0 = gm.Score;
+        PaintDrop rainbow = Instantiate(spawner.objects.First(d => d.shapeType == ShapeType.Ucgen), player.position, Quaternion.identity);
+        rainbow.SetColor((ColorType)(((int)pc.Current + 1) % 3));
+        rainbow.SetRainbow();
+        yield return new WaitForSeconds(0.2f);
+        Check(gm.Combo == 5 && gm.Score == score0 + 12, "Gökkuşağı damlası her renge uyar ve komboyu sürdürür", $"(kombo {gm.Combo}, skor {score0}->{gm.Score})");
         Check(Sfx.MusicPlaying, "Arka plan müziği çalıyor");
 
         // --- Skor eksiye düşerse can gider

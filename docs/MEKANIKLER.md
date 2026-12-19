@@ -180,6 +180,18 @@ ile hesaplanır; her ekran oranında doğru çalışır.
   `ComboMultiplier = 1 + Min(2, (Combo - 1) / 3)`: tam sayı bölme sayesinde 1-3 → x1, 4-6 → x2, 7+ → x3.
   Çarpan yalnızca kazanca uygulanır; ceza her zaman şekil puanı kadardır.
 
+## 15. Renk değiştiren platform ve gökkuşağı damlası (ders dışı ek)
+
+- **`ColorPlatform.SetCycling(aralık)`**: `Update` içinde geri sayım (`Time.deltaTime`) biter, platform
+  `(renk + 1) % 3` ile sıradaki renge geçer. `SetColor` mevcut `Refresh` yolunu kullanır; `IgnoreCollision` ve
+  saydamlık oyuncunun rengine göre hemen güncellenir. Son 0,6 saniyede alfa `Mathf.Repeat(Time.time * 8, 1)` ile
+  yanıp söner.
+- `TowerGenerator` renk değiştiren platform olasılığını `maxCyclingChance * ilerleme` ile artırır. Kule geçilebilir
+  kalır: oyuncu rengini her an değiştirebilir, dikey boşluklar değişmez.
+- **Gökkuşağı damlası**: `PaintDrop.IsRainbow` doğruysa `Matches()` her renk için `true` döner. Puan formülü
+  (`(int)ShapeType × çarpan`) aynı kalır. Görüntü `Color.HSVToRGB(Mathf.Repeat(Time.time * 0.8, 1), ...)` ile renk
+  çarkında döner.
+
 ---
 
 ## Sunumda gelebilecek sorular
@@ -246,6 +258,11 @@ elle yapılan bağlantı hataları oluşmaz.
 C: `Sfx` her efekti koddan sentezler: örnek dizisi `float[]` içinde hesaplanır ve `AudioClip.Create` +
 `SetData` ile klibe yazılır. Frekans kayan seslerde faz biriktirilir (`phase += f / örnekleme hızı`).
 Böylece frekans değişirken dalga kopmaz ve tık sesi oluşmaz.
+
+**S: Renk değiştiren platform kuleyi geçilmez yapabilir mi?**
+C: Hayır. Platform yalnızca rengini değiştirir, konumu ve boşluklar aynı kalır. Oyuncu Q/E veya 1-2-3 ile
+rengini anında uydurabilir. Değişimden 0,6 saniye önce yanıp sönme uyarısı verilir. Platformlar ilk 9
+basamakta hiç çıkmaz; olasılık yükseklikle artar.
 
 **S: Kombo neden yalnızca kazancı katlıyor?**
 C: Ceza da katlansaydı uzun bir komboyu bozan tek hata, kombonun kazandırdığından fazlasını götürebilirdi.
