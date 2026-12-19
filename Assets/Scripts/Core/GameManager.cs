@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     public const string HighScoreKey = "EnYuksekSkor";
+    public const string BestHeightKey = "EnYuksekKule";
 
     [Header("Kurallar")]
     [SerializeField] float startTime = 100f;
@@ -60,7 +61,16 @@ public class GameManager : MonoBehaviour
     float goalHeight = 1f;
     int lastWarningSecond;
 
+    // Oyun sonu istatistikleri
+    int dropsCaught;
+    int dropsMatched;
+    int maxCombo;
+    float maxHeight;
+    float bestHeight;          // önceki oyunlardan kalan rekor yükseklik
+    bool passedBestHeight;
+
     public static int GetHighScore() => PlayerPrefs.GetInt(HighScoreKey, 0);
+    public static float GetBestHeight() => PlayerPrefs.GetFloat(BestHeightKey, float.NegativeInfinity);
 
     void Awake()
     {
@@ -90,7 +100,9 @@ public class GameManager : MonoBehaviour
         pausePanel.SetActive(false);
         gameOverPanel.SetActive(false);
         winPanel.SetActive(false);
-        if (player != null) startHeight = player.position.y;
+        if (player != null) startHeight = maxHeight = player.position.y;
+        bestHeight = GetBestHeight();
+        if (bestHeight > startHeight + 1f) RecordLine.Spawn(bestHeight);
         Sfx.StartMusic();
         RefreshHud();
     }
@@ -102,6 +114,7 @@ public class GameManager : MonoBehaviour
 
         TimeLeft -= Time.deltaTime;
         WarnLowTime();
+        TrackHeight();
         if (TimeLeft <= 0f)
         {
             TimeLeft = 0f;
@@ -118,6 +131,9 @@ public class GameManager : MonoBehaviour
     public void RegisterDrop(bool match)
     {
         Combo = match ? Combo + 1 : 0;
+        dropsCaught++;
+        if (match) dropsMatched++;
+        maxCombo = Mathf.Max(maxCombo, Combo);
         RefreshHud();
     }
 
@@ -175,6 +191,13 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         Sfx.Play(won ? SfxType.Win : SfxType.Lose);
 
+        TrackHeight(); // prizmaya ışınlanma gibi tek karelik yükselişler de sayılsın
+        if (maxHeight > GetBestHeight())
+        {
+            PlayerPrefs.SetFloat(BestHeightKey, maxHeight);
+            PlayerPrefs.Save();
+        }
+
         int timeBonus = won ? Mathf.CeilToInt(TimeLeft) * timeBonusPerSecond : 0;
         Score += timeBonus;
 
@@ -188,7 +211,8 @@ public class GameManager : MonoBehaviour
         string summary = $"{reason}\n\nSkor: {Score}" +
                          (won ? $"\n(Süre bonusu: +{timeBonus})" : "") +
                          $"\nEn yüksek: {GetHighScore()}" +
-                         (newRecord ? "\n<color=#FFD75A>YENİ REKOR!</color>" : "");
+                         (newRecord ? "\n<color=#FFD75A>YENİ REKOR!</color>" : "") +
+                         "\n" + StatsLine();
 
         if (won)
         {
@@ -235,6 +259,26 @@ public class GameManager : MonoBehaviour
     public void LoadMainMenu()
     {
         SceneManager.LoadScene(0);
+    }
+
+    /// <summary>Oyun sonu panelindeki küçük istatistik satırı.</summary>
+    string StatsLine()
+    {
+        string drops = dropsCaught == 0
+            ? "Damla: 0"
+            : $"Damla: {dropsMatched}/{dropsCaught} doğru (%{Mathf.RoundToInt(100f * dropsMatched / dropsCaught)})";
+        int tower = Mathf.RoundToInt(100f * Mathf.Clamp01((maxHeight - startHeight) / Mathf.Max(1f, goalHeight - startHeight)));
+        return $"<size=75%><color=#B8B8C8>{drops} • En uzun kombo: {maxCombo} • Kule: %{tower}</color></size>";
+    }
+
+    void TrackHeight()
+    {
+        if (player == null) return;
+        maxHeight = Mathf.Max(maxHeight, player.position.y);
+        if (passedBestHeight || bestHeight <= startHeight + 1f || maxHeight < bestHeight) return;
+        passedBestHeight = true;
+        Sfx.Play(SfxType.Pickup);
+        FloatingText.Spawn(player.position + Vector3.up * 0.5f, "Rekor yükseklik!", new Color(1f, 0.84f, 0.35f));
     }
 
     // ---------------- HUD ----------------
