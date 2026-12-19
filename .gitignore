@@ -41,3 +41,7 @@ desktop.ini
 
 # Sprite üretici (Node) bağımlılıkları
 node_modules/
+
+# Duman testi çıktıları
+/Screenshots/
+smoke.log
