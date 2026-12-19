@@ -7,6 +7,7 @@ using UnityEngine;
 /// Komut satırından (batchmode) kurulum için yardımcılar.
 ///   Unity.exe -batchmode -projectPath . -executeMethod PrizmaCI.ImportTmpEssentials   (-quit YOK: import asenkron, bitince kendisi çıkar)
 ///   Unity.exe -batchmode -quit -projectPath . -executeMethod PrizmaCI.BuildGame
+///   Unity.exe -batchmode -quit -projectPath . -executeMethod PrizmaCI.BuildWindows   (Builds/Windows/PrizmaRenkKulesi.exe)
 /// Editörde aynı işler menüden yapılır (Window > TextMeshPro, Prizma > Oyunu Kur).
 /// </summary>
 public static class PrizmaCI
@@ -42,5 +43,19 @@ public static class PrizmaCI
         PrizmaSceneBuilder.BuildAll();
         if (!File.Exists("Assets/Scenes/Oyun.unity")) throw new System.Exception("[PrizmaCI] Kurulum tamamlanmadı (log'daki DisplayDialog mesajına bakın).");
         Debug.Log("[PrizmaCI] Kurulum bitti.");
+    }
+
+    public static void BuildWindows()
+    {
+        var options = new BuildPlayerOptions
+        {
+            scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
+            locationPathName = "Builds/Windows/PrizmaRenkKulesi.exe",
+            target = BuildTarget.StandaloneWindows64,
+            options = BuildOptions.None
+        };
+        var report = BuildPipeline.BuildPlayer(options);
+        Debug.Log($"[PrizmaCI] Build sonucu: {report.summary.result}, {report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalErrors} hata");
+        if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) throw new System.Exception("[PrizmaCI] Build başarısız.");
     }
 }

@@ -45,3 +45,4 @@ node_modules/
 # Duman testi çıktıları
 /Screenshots/
 smoke.log
+build.log
