@@ -507,9 +507,14 @@ public static class PrizmaSceneBuilder
         floor.layer = a.groundLayer;
         floor.GetComponent<TilemapRenderer>().sortingOrder = -1;
         var tilemap = floor.GetComponent<Tilemap>();
+        // Toplu SetTiles: Unity 6000.7 editöründe tekil SetTile çağrıları sahneye kaydedilmiyor
+        var cells = new System.Collections.Generic.List<Vector3Int>();
         for (int x = -20; x < 20; x++)
             for (int y = -4; y < 0; y++)
-                tilemap.SetTile(new Vector3Int(x, y, 0), a.groundTile);
+                cells.Add(new Vector3Int(x, y, 0));
+        var tiles = new TileBase[cells.Count];
+        for (int i = 0; i < tiles.Length; i++) tiles[i] = a.groundTile;
+        tilemap.SetTiles(cells.ToArray(), tiles);
 
         GameObject player = CreatePlayer(a);
         cam.gameObject.AddComponent<CameraFollow>().target = player.transform;
