@@ -33,6 +33,7 @@ açar. Testereye çarparsa testereyi yok eder.
 | **Platformla damla arasında seçim** | Damla puanı yakalandığı anda, oyuncunun **o anki** rengine göre hesaplanır. Platform için seçilen renk, damla için yanlış renk olabilir. |
 | **Renk değiştiren platformlar** | Kulenin üst kısmında bazı platformlar 2,5-4 sn'de bir sıradaki renge geçer. Geçişten 0,6 sn önce yanıp söner; oyuncu kendi rengini zamanında uydurmazsa platform altından kaybolur. Olasılık yükseklikle artar. |
 | **Gökkuşağı damlası** | %6 olasılıkla düşen, rengi sürekli değişen damla. Oyuncunun her rengine uyar: puan, boya ve kombo "doğru damla" gibi işler. |
+| **Nişan önizlemesi** | Fare yönünde, topun düşeceği yol oyuncunun renginde solan noktalarla çizilir ve topun ilk çarpacağı yerde biter. Konumlar eğik atış formülü `p(t) = p0 + v0·t + ½·g·t²` ile hesaplanır; duman testi formülü gerçek fizik simülasyonuyla karşılaştırır. |
 | **Rekor çizgisi** | Kulede önceki oyunlarda ulaşılan en yüksek nokta yarı saydam altın bir çizgiyle gösterilir. Geçince "Rekor yükseklik!" yazısı çıkar. |
 | **Dünyayı boyamak** | Boya topu `IPaintable` arayüzüyle çalışır. Platform yeniden boyanır (kendi yolunu açarsın), testere yok olur. |
 | **Her oyunda yeni kule** | `TowerGenerator` kuleyi her oyunda prosedürel olarak üretir ve kuleyi geçilebilir tutan kurallar uygular. |
@@ -79,7 +80,7 @@ açar. Testereye çarparsa testereyi yok eder.
 - **Zıplama pedi (sarı):** yukarı fırlatır.
 - **Kazanma:** prizmaya dokun. Kalan her saniye **+10 puan** bonus verir.
 - **Kaybetme:** süre biter ya da can kalmaz.
-- En yüksek skor ve en yüksek kule noktası `PlayerPrefs` ile saklanır.
+- En yüksek skor (her zorluk için ayrı) ve en yüksek kule noktası `PlayerPrefs` ile saklanır. "Rekoru Sıfırla" hepsini siler.
 - **Zorluk eğrisi:** yükseldikçe damlalar sıklaşır ve hızlanır, testere çıkma olasılığı artar.
 
 ## Kurulum ve çalıştırma
@@ -110,7 +111,7 @@ prefablar, Animator, fizik materyali, zemin tile'ı, `AnaMenu` ve `Oyun` sahnele
 
 ## Otomatik test
 
-`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 33 kontrol çalıştırır:
+`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 36 kontrol çalıştırır:
 zemine iniş, zıplama yüksekliği, renk kuralı, damla puanları, eksi skor cezası, boya topu, testere, zıplama pedi,
 ekran sarma, duraklatma, kazanma, parçacık/puan yazısı, kombo, renk değiştiren platform, gökkuşağı damlası, oyun sonu istatistikleri, rekor yükseklik, ses sentezi ve müzik. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
 Komut satırından (Unity kapalıyken) çalıştırmak için:

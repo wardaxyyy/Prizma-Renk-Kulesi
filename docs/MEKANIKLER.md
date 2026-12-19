@@ -209,6 +209,15 @@ ile hesaplanır; her ekran oranında doğru çalışır.
   değerlerle hesaplar. Ana menüdeki buton `MenuManager.CycleDifficulty` ile Kolay → Normal → Zor arasında döner.
 - Menü butonu `PrizmaSceneBuilder` ile kurulur; `PrizmaCI.BuildMenu` yalnızca menü sahnesini yeniden üretir.
 
+## 18. Nişan önizlemesi ve zorluğa göre rekor (ders dışı ek)
+
+- `PlayerThrow.PredictPosition` eğik atış formülünü uygular: `v0 = yön × throwForce / kütle` (Impulse hızı tek
+  seferde değiştirir), `g = Physics2D.gravity × gravityScale`. Her karede 10 nokta `t = 0,06 · i` anlarındaki
+  konumlara taşınır. Ardışık noktalar arasında `Physics2D.Linecast` (trigger'lar hariç) atılır; ilk katı
+  collider'dan sonraki noktalar gizlenir, yani yol topun patlayacağı yerde biter.
+- Rekor anahtarı zorluğa göre değişir: Normal için eski `EnYuksekSkor`, diğerleri için `EnYuksekSkor_Kolay` /
+  `EnYuksekSkor_Zor`. Böylece önceki sürümde yapılan rekor kaybolmaz.
+
 ---
 
 ## Sunumda gelebilecek sorular
@@ -280,6 +289,10 @@ Böylece frekans değişirken dalga kopmaz ve tık sesi oluşmaz.
 C: Hayır. Platform yalnızca rengini değiştirir, konumu ve boşluklar aynı kalır. Oyuncu Q/E veya 1-2-3 ile
 rengini anında uydurabilir. Değişimden 0,6 saniye önce yanıp sönme uyarısı verilir. Platformlar ilk 9
 basamakta hiç çıkmaz; olasılık yükseklikle artar.
+
+**S: Nişan noktaları gerçek yolla neden birebir aynı değil?**
+C: Formül sürekli zamanlıdır, Unity fiziği ise 0,02 sn'lik adımlarla (yarı örtük Euler) ilerler. 15 adımda fark
+`½·g·Δt²·N` ≈ 3-4 cm'dir. Duman testi bu farkın 0,2 birimin altında kaldığını doğrular.
 
 **S: Kombo neden yalnızca kazancı katlıyor?**
 C: Ceza da katlansaydı uzun bir komboyu bozan tek hata, kombonun kazandırdığından fazlasını götürebilirdi.

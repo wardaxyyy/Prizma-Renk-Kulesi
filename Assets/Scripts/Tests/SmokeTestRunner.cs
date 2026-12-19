@@ -46,6 +46,9 @@ public class SmokeTestRunner : MonoBehaviour
               && easy.timeMultiplier > 1f && easy.extraLives > 0 && easy.hazardMultiplier < 1f
               && hard.timeMultiplier < 1f && hard.extraLives < 0 && hard.hazardMultiplier > 1f,
               "Zorluk: Normal 100 sn / 3 can; Kolay daha uzun ve güvenli, Zor daha kısa ve tehlikeli", $"(can {gm?.Lives}, süre {gm?.TimeLeft:F0})");
+        Check(GameManager.HighScoreKeyFor(Difficulty.Normal) == GameManager.HighScoreKey
+              && new[] { Difficulty.Kolay, Difficulty.Normal, Difficulty.Zor }.Select(GameManager.HighScoreKeyFor).Distinct().Count() == 3,
+              "Her zorluğun rekoru ayrı anahtarda saklanır");
         if (gm == null || pc == null) { Finish(); yield break; }
 
         Transform player = pc.transform;
@@ -115,6 +118,10 @@ public class SmokeTestRunner : MonoBehaviour
               && FindObjectsByType<FloatingText>(FindObjectsSortMode.None).Any(t => t.GetComponent<TMPro.TextMeshPro>().text == "+6"),
               "Damla toplanınca sıçrama ve +6 yazısı çıkar");
         Shot("02b_geri_bildirim");
+        // Oyuncu zeminde (zemin üstü y = 0): fare nereyi gösterirse göstersin hiçbir nişan noktası zeminin içinde çizilmez
+        SpriteRenderer[] aimDots = GameObject.Find("NisanOnizleme").GetComponentsInChildren<SpriteRenderer>();
+        Check(aimDots.Length > 0 && aimDots.Where(d => d.enabled).All(d => d.transform.position.y > -0.1f),
+              "Nişan noktaları topun çarpacağı yerde biter", $"(açık nokta {aimDots.Count(d => d.enabled)}/{aimDots.Length})");
         Check(System.Enum.GetValues(typeof(SfxType)).Cast<SfxType>().All(t => { var c = Sfx.GetClip(t); var d = new float[c.samples]; c.GetData(d, 0); return d.Max(Mathf.Abs) > 0.05f; }),
               "Tüm ses efektleri sentezlenir ve sessiz değildir");
         score0 = gm.Score;
@@ -217,6 +224,18 @@ public class SmokeTestRunner : MonoBehaviour
         yield return new WaitForSecondsRealtime(2.5f); // Game Over timeScale=0 yapsa da bekleme biter
         spawner.enabled = false;
         Shot("03_kule_ortasi");
+
+        // --- Nişan önizlemesi gerçek fizikle örtüşür (kulenin üstündeki boş gökyüzünde)
+        PlayerThrow thrower = FindPlayerThrow(player);
+        Vector2 origin = new Vector2(0f, goal.transform.position.y + 8f), aim = new Vector2(1f, 1f).normalized;
+        PaintOrb probe = Instantiate(thrower.throwableObject, origin, Quaternion.identity);
+        probe.Launch(pc.Current, aim * thrower.ThrowForce);
+        const int physicsSteps = 15;
+        for (int i = 0; i < physicsSteps; i++) yield return new WaitForFixedUpdate();
+        Vector2 predicted = thrower.PredictPosition(origin, aim, physicsSteps * Time.fixedDeltaTime);
+        float error = probe != null ? Vector2.Distance(probe.transform.position, predicted) : float.PositiveInfinity;
+        Check(error < 0.2f, "Nişan önizlemesi topun gerçek yolunu öngörür", $"(hata {error:F3})");
+        if (probe != null) Destroy(probe.gameObject);
 
         // --- Kazanma
         PlayerPrefs.DeleteKey(GameManager.HighScoreKey);
