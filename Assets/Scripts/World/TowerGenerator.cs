@@ -33,6 +33,9 @@ public class TowerGenerator : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float crystalChance = 0.18f;
     [Tooltip("Kule tepesindeki testere olasılığı (başta 0'dan başlar)")]
     [SerializeField, Range(0f, 1f)] float maxSawChance = 0.4f;
+    [Tooltip("Kule tepesindeki renk değiştiren platform olasılığı (başta 0'dan başlar)")]
+    [SerializeField, Range(0f, 1f)] float maxCyclingChance = 0.35f;
+    [SerializeField] Vector2 cycleInterval = new Vector2(2.5f, 4f);
 
     const float PlatformHalfHeight = 0.25f; // platform sprite'ı 0.5 birim yüksek
 
@@ -74,7 +77,10 @@ public class TowerGenerator : MonoBehaviour
             }
 
             ColorType color = Random.value < neutralChance ? ColorType.Notr : ColorPalette.RandomPlayable();
-            SpawnPlatform(position, color);
+            ColorPlatform platform = SpawnPlatform(position, color);
+            // Renk değiştiren platform geçişi bozmaz: oyuncu rengini her an yenisine uydurabilir
+            if (i > 8 && color != ColorType.Notr && Random.value < maxCyclingChance * progress)
+                platform.SetCycling(Random.Range(cycleInterval.x, cycleInterval.y));
 
             if (i > 4 && Random.value < maxSawChance * progress)
             {
