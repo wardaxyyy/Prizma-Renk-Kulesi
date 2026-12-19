@@ -16,6 +16,8 @@ public class DropSpawner : MonoBehaviour
     [SerializeField, Range(0.2f, 1f)] float intervalAtTop = 0.55f;
     [SerializeField] Vector2 fallSpeed = new Vector2(2.2f, 4.5f);
     [SerializeField] float edgePadding = 0.6f;
+    [Tooltip("Her renge uyan gökkuşağı damlası olasılığı")]
+    [SerializeField, Range(0f, 1f)] float rainbowChance = 0.06f;
 
     public float time = 2f;
 
@@ -43,6 +45,7 @@ public class DropSpawner : MonoBehaviour
 
         PaintDrop drop = Instantiate(objects[Random.Range(0, objects.Length)], position, Quaternion.identity);
         drop.SetColor(ColorPalette.RandomPlayable());
+        if (Random.value < rainbowChance) drop.SetRainbow();
         drop.SetFallSpeed(Mathf.Lerp(fallSpeed.x, fallSpeed.y, progress));
 
         time = Random.Range(spawnInterval.x, spawnInterval.y) * Mathf.Lerp(1f, intervalAtTop, progress);

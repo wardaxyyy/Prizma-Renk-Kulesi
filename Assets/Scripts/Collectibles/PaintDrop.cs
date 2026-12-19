@@ -17,6 +17,8 @@ public class PaintDrop : Collectible
     [SerializeField] int mismatchMultiplier = -1;
 
     public ColorType DropColor { get; private set; }
+    /// <summary>Gökkuşağı damlası her renge uyar: puan, boya ve kombo her zaman "doğru damla" gibi işler.</summary>
+    public bool IsRainbow { get; private set; }
 
     SpriteRenderer spriteRenderer;
     Rigidbody2D rb2D;
@@ -36,6 +38,10 @@ public class PaintDrop : Collectible
     }
 
     /// <summary>Kinematic gövde: yerçekimi yerine sabit hızla düşer, hızı spawner belirler.</summary>
+    public void SetRainbow() => IsRainbow = true;
+
+    bool Matches(ColorType playerColor) => IsRainbow || playerColor == DropColor;
+
     public void SetFallSpeed(float speed)
     {
         rb2D.linearVelocity = Vector2.down * speed;
@@ -43,6 +49,8 @@ public class PaintDrop : Collectible
 
     void Update()
     {
+        if (IsRainbow) spriteRenderer.color = Color.HSVToRGB(Mathf.Repeat(Time.time * 0.8f, 1f), 0.55f, 1f);
+
         // Kameranın altına düşen damlayı temizle
         if (transform.position.y < cam.transform.position.y - cam.orthographicSize - 2f)
             Destroy(gameObject);
@@ -50,13 +58,13 @@ public class PaintDrop : Collectible
 
     public int GetScoreFor(ColorType playerColor)
     {
-        int multiplier = playerColor == DropColor ? matchMultiplier : mismatchMultiplier;
+        int multiplier = Matches(playerColor) ? matchMultiplier : mismatchMultiplier;
         return (int)shapeType * multiplier;
     }
 
     protected override void OnCollected(GameManager gm, Collider2D player)
     {
-        bool match = PlayerColor.Instance.Current == DropColor;
+        bool match = Matches(PlayerColor.Instance.Current);
         gm.RegisterDrop(match);
         // Kombo yalnızca kazancı katlar; ceza her zaman şekil puanı kadardır
         int multiplier = match ? gm.ComboMultiplier : 1;
@@ -64,8 +72,8 @@ public class PaintDrop : Collectible
         gm.AddScore(score);
         if (match) gm.AddAmmo(1);
 
-        Sfx.Play(match ? SfxType.Good : SfxType.Bad);
-        PaintBurst.Spawn(transform.position, ColorPalette.ToColor(DropColor));
+        Sfx.Play(IsRainbow ? SfxType.Pickup : match ? SfxType.Good : SfxType.Bad);
+        PaintBurst.Spawn(transform.position, spriteRenderer.color, IsRainbow ? 18 : 10);
         string label = multiplier > 1 ? $"{FloatingText.Signed(score)} x{multiplier}" : FloatingText.Signed(score);
         FloatingText.Spawn(transform.position, label, match ? FloatingText.Good : FloatingText.Bad);
     }
