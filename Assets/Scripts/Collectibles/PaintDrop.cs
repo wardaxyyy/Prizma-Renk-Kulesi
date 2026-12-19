@@ -57,12 +57,16 @@ public class PaintDrop : Collectible
     protected override void OnCollected(GameManager gm, Collider2D player)
     {
         bool match = PlayerColor.Instance.Current == DropColor;
-        int score = GetScoreFor(PlayerColor.Instance.Current);
+        gm.RegisterDrop(match);
+        // Kombo yalnızca kazancı katlar; ceza her zaman şekil puanı kadardır
+        int multiplier = match ? gm.ComboMultiplier : 1;
+        int score = GetScoreFor(PlayerColor.Instance.Current) * multiplier;
         gm.AddScore(score);
         if (match) gm.AddAmmo(1);
 
         Sfx.Play(match ? SfxType.Good : SfxType.Bad);
         PaintBurst.Spawn(transform.position, ColorPalette.ToColor(DropColor));
-        FloatingText.Spawn(transform.position, FloatingText.Signed(score), match ? FloatingText.Good : FloatingText.Bad);
+        string label = multiplier > 1 ? $"{FloatingText.Signed(score)} x{multiplier}" : FloatingText.Signed(score);
+        FloatingText.Spawn(transform.position, label, match ? FloatingText.Good : FloatingText.Bad);
     }
 }

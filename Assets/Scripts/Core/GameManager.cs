@@ -47,12 +47,18 @@ public class GameManager : MonoBehaviour
     public int Ammo { get; private set; }
     public float TimeLeft { get; private set; }
 
+    /// <summary>Art arda yakalanan, rengi tutan damla sayısı. Yanlış damla ya da can kaybı sıfırlar.</summary>
+    public int Combo { get; private set; }
+    /// <summary>1-3. damla x1, 4-6. damla x2, 7. damladan itibaren x3.</summary>
+    public int ComboMultiplier => 1 + Mathf.Min(2, Mathf.Max(0, Combo - 1) / 3);
+
     /// <summary>0 = başlangıç, 1 = prizmaya ulaşıldı.</summary>
     public float Progress =>
         player == null ? 0f : Mathf.Clamp01((player.position.y - startHeight) / Mathf.Max(1f, goalHeight - startHeight));
 
     float startHeight;
     float goalHeight = 1f;
+    int lastWarningSecond;
 
     public static int GetHighScore() => PlayerPrefs.GetInt(HighScoreKey, 0);
 
@@ -85,6 +91,7 @@ public class GameManager : MonoBehaviour
         gameOverPanel.SetActive(false);
         winPanel.SetActive(false);
         if (player != null) startHeight = player.position.y;
+        Sfx.StartMusic();
         RefreshHud();
     }
 
@@ -94,6 +101,7 @@ public class GameManager : MonoBehaviour
         if (!IsPlaying) return;
 
         TimeLeft -= Time.deltaTime;
+        WarnLowTime();
         if (TimeLeft <= 0f)
         {
             TimeLeft = 0f;
@@ -105,6 +113,13 @@ public class GameManager : MonoBehaviour
     // ---------------- Oyun kuralları ----------------
 
     public void SetGoalHeight(float height) => goalHeight = height;
+
+    /// <summary>Damla yakalanınca çağrılır: doğru damla komboyu artırır, yanlış damla sıfırlar.</summary>
+    public void RegisterDrop(bool match)
+    {
+        Combo = match ? Combo + 1 : 0;
+        RefreshHud();
+    }
 
     public void AddScore(int amount)
     {
@@ -144,6 +159,7 @@ public class GameManager : MonoBehaviour
     {
         if (!IsPlaying) return;
         Lives--;
+        Combo = 0;
         Sfx.Play(SfxType.Hurt);
         CameraFollow.Shake();
         RefreshHud();
@@ -223,6 +239,15 @@ public class GameManager : MonoBehaviour
 
     // ---------------- HUD ----------------
 
+    /// <summary>Son 10 saniyede her saniye bir uyarı sesi çalar.</summary>
+    void WarnLowTime()
+    {
+        int second = Mathf.CeilToInt(TimeLeft);
+        if (second > 10 || second == lastWarningSecond) return;
+        lastWarningSecond = second;
+        Sfx.Play(SfxType.Tick);
+    }
+
     void OnPlayerColorChanged(ColorType color)
     {
         if (colorText == null) return;
@@ -232,7 +257,7 @@ public class GameManager : MonoBehaviour
 
     void RefreshHud()
     {
-        scoreText.text = $"Skor: {Score}";
+        scoreText.text = ComboMultiplier > 1 ? $"Skor: {Score}  <color=#FFD75A>x{ComboMultiplier}</color>" : $"Skor: {Score}";
         timeText.text = $"Süre: {Mathf.CeilToInt(TimeLeft)}";
         timeText.color = TimeLeft <= 15f ? new Color(1f, 0.45f, 0.45f) : Color.white;
         livesText.text = $"Can: {Lives}";
