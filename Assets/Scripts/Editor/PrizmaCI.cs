@@ -45,6 +45,9 @@ public static class PrizmaCI
         Debug.Log("[PrizmaCI] Kurulum bitti.");
     }
 
+    /// <summary>Yalnızca ana menü sahnesini yeniden üretir.</summary>
+    public static void BuildMenu() => PrizmaSceneBuilder.BuildMenuScene();
+
     public static void BuildWindows()
     {
         var options = new BuildPlayerOptions

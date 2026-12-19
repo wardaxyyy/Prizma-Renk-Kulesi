@@ -452,7 +452,8 @@ public static class PrizmaSceneBuilder
 
     // ------------------------------------------------------------------ Ana menü sahnesi
 
-    static void BuildMenuScene()
+    /// <summary>Yalnızca ana menü sahnesini yeniden üretir (diğer asset'lere dokunmaz).</summary>
+    public static void BuildMenuScene()
     {
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         CreateCamera(new Vector3(0f, 0f, -10f));
@@ -467,9 +468,11 @@ public static class PrizmaSceneBuilder
         manager.highScoreText.color = new Color(1f, 0.84f, 0.35f);
 
         CreateButton(canvas, "Oyna", new Vector2(0f, 0f), manager.PlayGame);
-        CreateButton(canvas, "Nasıl Oynanır?", new Vector2(0f, -100f), manager.ToggleHelp);
-        CreateButton(canvas, "Rekoru Sıfırla", new Vector2(0f, -200f), manager.ResetHighScore);
-        CreateButton(canvas, "Çıkış", new Vector2(0f, -300f), manager.QuitGame);
+        manager.difficultyText = CreateButton(canvas, "Zorluk: Normal", new Vector2(0f, -100f), manager.CycleDifficulty)
+            .GetComponentInChildren<TMP_Text>();
+        CreateButton(canvas, "Nasıl Oynanır?", new Vector2(0f, -200f), manager.ToggleHelp);
+        CreateButton(canvas, "Rekoru Sıfırla", new Vector2(0f, -300f), manager.ResetHighScore);
+        CreateButton(canvas, "Çıkış", new Vector2(0f, -400f), manager.QuitGame);
         CreateText(canvas, "Alt", "BM410 Oyun Programlama • Dönem Projesi", 24, new Vector2(0f, -490f), new Vector2(1200f, 40f))
             .color = new Color(1f, 1f, 1f, 0.5f);
 

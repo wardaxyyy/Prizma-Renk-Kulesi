@@ -10,6 +10,7 @@ public class MenuManager : MonoBehaviour
 {
     public TMP_Text highScoreText;
     public GameObject helpPanel;
+    public TMP_Text difficultyText;
 
     void Start()
     {
@@ -17,6 +18,18 @@ public class MenuManager : MonoBehaviour
         helpPanel.SetActive(false);
         Sfx.StartMusic();
         RefreshHighScore();
+        RefreshDifficulty();
+    }
+
+    public void CycleDifficulty()
+    {
+        DifficultySettings.Current = DifficultySettings.Next(DifficultySettings.Current);
+        RefreshDifficulty();
+    }
+
+    void RefreshDifficulty()
+    {
+        if (difficultyText != null) difficultyText.text = $"Zorluk: {DifficultySettings.ToTurkish(DifficultySettings.Current)}";
     }
 
     public void PlayGame()

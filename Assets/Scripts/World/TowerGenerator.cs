@@ -51,6 +51,7 @@ public class TowerGenerator : MonoBehaviour
         float halfWidth = cam.orthographicSize * cam.aspect - edgePadding;
         float x = 0f;
         float y = firstPlatformY;
+        float hazard = DifficultySettings.CurrentPreset.hazardMultiplier;
 
         for (int i = 0; i < platformCount; i++)
         {
@@ -79,10 +80,10 @@ public class TowerGenerator : MonoBehaviour
             ColorType color = Random.value < neutralChance ? ColorType.Notr : ColorPalette.RandomPlayable();
             ColorPlatform platform = SpawnPlatform(position, color);
             // Renk değiştiren platform geçişi bozmaz: oyuncu rengini her an yenisine uydurabilir
-            if (i > 8 && color != ColorType.Notr && Random.value < maxCyclingChance * progress)
+            if (i > 8 && color != ColorType.Notr && Random.value < maxCyclingChance * hazard * progress)
                 platform.SetCycling(Random.Range(cycleInterval.x, cycleInterval.y));
 
-            if (i > 4 && Random.value < maxSawChance * progress)
+            if (i > 4 && Random.value < maxSawChance * hazard * progress)
             {
                 SawEnemy saw = Instantiate(sawPrefab, new Vector3(x, top + 0.45f, 0f), Quaternion.identity, transform);
                 saw.SetPatrol(1f, Random.Range(1f, 2f));

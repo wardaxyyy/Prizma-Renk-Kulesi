@@ -82,9 +82,10 @@ public class GameManager : MonoBehaviour
         Instance = this;
         Time.timeScale = 1f; // önceki oyun duraklatılmış bırakıldıysa sıfırla
 
-        Lives = startLives;
+        DifficultySettings.Preset preset = DifficultySettings.CurrentPreset;
+        Lives = startLives + preset.extraLives;
         Ammo = startAmmo;
-        TimeLeft = startTime;
+        TimeLeft = startTime * preset.timeMultiplier;
     }
 
     void OnEnable() => PlayerColor.ColorChanged += OnPlayerColorChanged;
@@ -268,7 +269,7 @@ public class GameManager : MonoBehaviour
             ? "Damla: 0"
             : $"Damla: {dropsMatched}/{dropsCaught} doğru (%{Mathf.RoundToInt(100f * dropsMatched / dropsCaught)})";
         int tower = Mathf.RoundToInt(100f * Mathf.Clamp01((maxHeight - startHeight) / Mathf.Max(1f, goalHeight - startHeight)));
-        return $"<size=75%><color=#B8B8C8>{drops} • En uzun kombo: {maxCombo} • Kule: %{tower}</color></size>";
+        return $"<size=75%><color=#B8B8C8>{DifficultySettings.ToTurkish(DifficultySettings.Current)} • {drops} • En uzun kombo: {maxCombo} • Kule: %{tower}</color></size>";
     }
 
     void TrackHeight()
