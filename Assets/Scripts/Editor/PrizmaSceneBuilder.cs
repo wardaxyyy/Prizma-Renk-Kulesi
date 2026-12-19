@@ -479,9 +479,10 @@ public static class PrizmaSceneBuilder
             "Kulenin tepesindeki <b>prizmaya</b> süre bitmeden ulaş.\n\n" +
             "<b>A / D</b>  yürü     <b>W / Space</b>  zıpla\n" +
             "<b>Q / E</b> ya da <b>1-2-3</b>  rengini değiştir\n" +
-            "<b>Sol tık</b>  boya topu fırlat     <b>Esc</b>  duraklat\n\n" +
+            "<b>Sol tık</b>  boya topu fırlat     <b>Esc</b>  duraklat     <b>M</b>  ses aç/kapa\n\n" +
             "Yalnızca <b>kendi rengindeki</b> ve beyaz platformlara basabilirsin.\n" +
             "Rengini tutan damlayı yakalarsan puan ve boya mermisi kazanırsın, tutmazsa puan kaybedersin.\n" +
+            "Art arda doğru damlalar <b>kombo</b> yapar: 4. damladan itibaren x2, 7. damladan itibaren x3.\n" +
             "Boya topu platformu kendi rengine boyar, testereleri yok eder.\n" +
             "Mavi kristaller süre kazandırır, bayraklar kontrol noktasıdır.",
             34, new Vector2(0f, 20f), new Vector2(1500f, 560f));
@@ -599,7 +600,7 @@ public static class PrizmaSceneBuilder
         gm.heightText = CreateCornerText(canvas, "Kule", new Vector2(1f, 1f), new Vector2(-40f, -130f), TextAlignmentOptions.TopRight);
 
         RectTransform hintRect = CreateRect("Ipucu", canvas, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(1800f, 40f));
-        TextMeshProUGUI hint = AddText(hintRect, "A/D yürü • W/Space zıpla • Q/E ya da 1-2-3 renk • Sol tık boya at • Esc duraklat", 24);
+        TextMeshProUGUI hint = AddText(hintRect, "A/D yürü • W/Space zıpla • Q/E ya da 1-2-3 renk • Sol tık boya at • Esc duraklat • M ses", 24);
         hint.color = new Color(1f, 1f, 1f, 0.55f);
 
         // Duraklatma paneli

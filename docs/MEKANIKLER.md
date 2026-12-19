@@ -162,7 +162,7 @@ ile hesaplanır; her ekran oranında doğru çalışır.
 - Dersteki `Saw` animasyonla hareket ediyordu. Projede `SawEnemy` kinematic gövdeyle `MovePosition` +
   `Mathf.PingPong` kullanır. Böylece konum kodla ayarlanabilir ve `TowerGenerator` her testereye farklı hız verebilir.
 
-## 14. Geri bildirim: ses, parçacık, puan yazısı, kamera sarsıntısı (ders dışı ek)
+## 14. Geri bildirim: ses, müzik, parçacık, puan yazısı, kamera sarsıntısı, kombo (ders dışı ek)
 
 - **`Sfx`** static sınıftır (MonoBehaviour değil). İlk çağrıda `DontDestroyOnLoad` bir `AudioSource` oluşturur ve
   `PlayOneShot` ile çalar. Sesler dosyadan gelmez: `AudioClip.Create` + `SetData` ile 44,1 kHz örnek dizisi
@@ -173,6 +173,12 @@ ile hesaplanır; her ekran oranında doğru çalışır.
 - **`FloatingText`**: dünya uzayında `TextMeshPro` (UI değil, `TMP_Text`'in 3B sürümü). Yükselir ve solar.
 - **Kamera sarsıntısı**: `CameraFollow.Shake` yatay konuma rastgele ofset ekler. Ofset kalan süreyle orantılı küçülür.
   `Time.unscaledTime` kullanılır; oyun bitip `timeScale = 0` olsa da sarsıntı söner.
+- **Müzik**: `Sfx.StartMusic` 8 saniyelik döngüyü bir kez sentezler ve `loop = true` bir `AudioSource`'ta çalar.
+  Kaynak `DontDestroyOnLoad` nesnede olduğu için menüden oyuna geçince müzik kesilmez. `M` tuşu
+  `AudioListener.volume` değerini 0/1 yapar, tercih `PlayerPrefs`'te (`SesKapali`) saklanır.
+- **Kombo**: `GameManager.RegisterDrop(bool)` doğru damlada `Combo`'yu artırır, yanlışta sıfırlar.
+  `ComboMultiplier = 1 + Min(2, (Combo - 1) / 3)`: tam sayı bölme sayesinde 1-3 → x1, 4-6 → x2, 7+ → x3.
+  Çarpan yalnızca kazanca uygulanır; ceza her zaman şekil puanı kadardır.
 
 ---
 
@@ -240,6 +246,10 @@ elle yapılan bağlantı hataları oluşmaz.
 C: `Sfx` her efekti koddan sentezler: örnek dizisi `float[]` içinde hesaplanır ve `AudioClip.Create` +
 `SetData` ile klibe yazılır. Frekans kayan seslerde faz biriktirilir (`phase += f / örnekleme hızı`).
 Böylece frekans değişirken dalga kopmaz ve tık sesi oluşmaz.
+
+**S: Kombo neden yalnızca kazancı katlıyor?**
+C: Ceza da katlansaydı uzun bir komboyu bozan tek hata, kombonun kazandırdığından fazlasını götürebilirdi.
+Oyuncu risk almaktan kaçınırdı. Kombo, "rengini doğru seç" kararını ödüllendirmek için var.
 
 **S: Parçacıklar için neden ParticleSystem kullanmadınız?**
 C: Projede ParticleSystem modülü yok. Sıçrama için 8-16 kare yeterli. Her parçacık kendi hızını tutar, yerçekimi

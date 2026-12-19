@@ -33,7 +33,7 @@ açar. Testereye çarparsa testereyi yok eder.
 | **Platformla damla arasında seçim** | Damla puanı yakalandığı anda, oyuncunun **o anki** rengine göre hesaplanır. Platform için seçilen renk, damla için yanlış renk olabilir. |
 | **Dünyayı boyamak** | Boya topu `IPaintable` arayüzüyle çalışır. Platform yeniden boyanır (kendi yolunu açarsın), testere yok olur. |
 | **Her oyunda yeni kule** | `TowerGenerator` kuleyi her oyunda prosedürel olarak üretir ve kuleyi geçilebilir tutan kurallar uygular. |
-| **Kodla sentezlenen ses** | Projede ses dosyası yok. `Sfx` 11 efekti (zıplama, renk, doğru/yanlış damla, atış, sıçrama, hasar, kazanma...) kare/sinüs dalga ve gürültüden örnek örnek üretir. |
+| **Kodla sentezlenen ses** | Projede ses dosyası yok. `Sfx` 12 efekti (zıplama, renk, doğru/yanlış damla, atış, sıçrama, hasar, süre uyarısı, kazanma...) ve Am-F-C-G arpejli arka plan müziğini kare/sinüs/üçgen dalga ve gürültüden örnek örnek üretir. |
 | **Anlık geri bildirim** | Damla toplanınca damla renginde boya parçacıkları saçılır ve `+6` / `-2` yazısı yükselir. Hasar alınca kamera sarsılır. Oyuncu rengin tutup tutmadığını HUD'a bakmadan anlar. |
 | **Hazır asset yok** | Tüm sprite'lar `Tools/SpriteGenerator` içindeki betikle **koddan** üretilir. Sahneler, prefablar ve Animator da editör aracıyla koddan kurulur. |
 
@@ -47,12 +47,16 @@ açar. Testereye çarparsa testereyi yok eder.
 | `1` `2` `3` | Doğrudan kırmızı / yeşil / mavi |
 | Sol tık | Fare yönüne boya topu fırlat |
 | `Esc` | Duraklat / devam et |
+| `M` | Sesi aç / kapat (tercih saklanır) |
 
 ## Kurallar ve puanlama
 
 - **Başlangıç:** 100 sn süre, 3 can, 5 boya mermisi (en fazla 10).
 - **Boya damlası:** `puan = şekil çarpanı × (renk tutarsa +2, tutmazsa −1)`. Şekil çarpanı: Daire 1, Kare 2, Üçgen 3.
   Rengi tutan damla ayrıca **+1 boya** verir.
+- **Kombo:** art arda yakalanan doğru damlalar kazancı katlar: 1-3. damla x1, 4-6. damla **x2**, 7. damladan
+  itibaren **x3**. Yanlış damla ya da can kaybı komboyu sıfırlar. Ceza puanları katlanmaz.
+- **Son 10 saniye:** her saniye uyarı sesi çalar.
 - **Skor eksiye düşerse** skor 0'a çekilir ve **1 can** gider. (Ders örneğindeki "skor < 0 ise oyun biter"
   kuralının yumuşatılmış hali.)
 - **Testere:** çarparsan 1 can gider, son kontrol noktasında yeniden doğarsın. Boya topuyla vurursan +5 puan.
@@ -91,9 +95,9 @@ prefablar, Animator, fizik materyali, zemin tile'ı, `AnaMenu` ve `Oyun` sahnele
 
 ## Otomatik test
 
-`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 24 kontrol çalıştırır:
+`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 27 kontrol çalıştırır:
 zemine iniş, zıplama yüksekliği, renk kuralı, damla puanları, eksi skor cezası, boya topu, testere, zıplama pedi,
-ekran sarma, duraklatma, kazanma, parçacık/puan yazısı ve ses sentezi. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
+ekran sarma, duraklatma, kazanma, parçacık/puan yazısı, kombo, ses sentezi ve müzik. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
 Komut satırından (Unity kapalıyken) çalıştırmak için:
 
 ```powershell

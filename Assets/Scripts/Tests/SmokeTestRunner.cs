@@ -93,6 +93,17 @@ public class SmokeTestRunner : MonoBehaviour
         SpawnDropOnPlayer(spawner.objects.First(d => d.shapeType == ShapeType.Kare), colored.PlatformColor, player);
         yield return new WaitForSeconds(0.2f);
         Check(gm.Score == score0 - 2, "Rengi tutmayan kare: -2 puan", $"(skor {score0}->{gm.Score})");
+        Check(gm.Combo == 0, "Yanlış damla komboyu sıfırlar", $"(kombo {gm.Combo})");
+
+        // --- Kombo: 3 doğru daire x1 (+2'şer), 4. daire x2 (+4)
+        score0 = gm.Score;
+        for (int i = 0; i < 4; i++)
+        {
+            SpawnDropOnPlayer(spawner.objects.First(d => d.shapeType == ShapeType.Daire), pc.Current, player);
+            yield return new WaitForSeconds(0.15f);
+        }
+        Check(gm.Combo == 4 && gm.ComboMultiplier == 2 && gm.Score == score0 + 10, "Kombo: 4. doğru damla x2 puan verir", $"(kombo {gm.Combo}, skor {score0}->{gm.Score})");
+        Check(Sfx.MusicPlaying, "Arka plan müziği çalıyor");
 
         // --- Skor eksiye düşerse can gider
         int lives0 = gm.Lives;

@@ -1257,7 +1257,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Kulenin tepesindeki <b>prizmaya</b> s\xFCre bitmeden ula\u015F.\n\n<b>A / D</b>  y\xFCr\xFC     <b>W / Space</b>  z\u0131pla\n<b>Q / E</b> ya da <b>1-2-3</b>  rengini de\u011Fi\u015Ftir\n<b>Sol t\u0131k</b>  boya topu f\u0131rlat     <b>Esc</b>  duraklat\n\nYaln\u0131zca <b>kendi rengindeki</b> ve beyaz platformlara basabilirsin.\nRengini tutan damlay\u0131 yakalarsan puan ve boya mermisi kazan\u0131rs\u0131n, tutmazsa puan kaybedersin.\nBoya topu platformu kendi rengine boyar, testereleri yok eder.\nMavi kristaller s\xFCre kazand\u0131r\u0131r, bayraklar kontrol noktas\u0131d\u0131r."
+  m_text: "Kulenin tepesindeki <b>prizmaya</b> s\xFCre bitmeden ula\u015F.\n\n<b>A / D</b>  y\xFCr\xFC     <b>W / Space</b>  z\u0131pla\n<b>Q / E</b> ya da <b>1-2-3</b>  rengini de\u011Fi\u015Ftir\n<b>Sol t\u0131k</b>  boya topu f\u0131rlat     <b>Esc</b>  duraklat     <b>M</b>  ses a\xE7/kapa\n\nYaln\u0131zca <b>kendi rengindeki</b> ve beyaz platformlara basabilirsin.\nRengini tutan damlay\u0131 yakalarsan puan ve boya mermisi kazan\u0131rs\u0131n, tutmazsa puan kaybedersin.\nArt arda do\u011Fru damlalar <b>kombo</b> yapar: 4. damladan itibaren x2, 7. damladan itibaren x3.\nBoya topu platformu kendi rengine boyar, testereleri yok eder.\nMavi kristaller s\xFCre kazand\u0131r\u0131r, bayraklar kontrol noktas\u0131d\u0131r."
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

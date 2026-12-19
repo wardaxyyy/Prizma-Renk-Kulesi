@@ -4118,7 +4118,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "A/D y\xFCr\xFC \u2022 W/Space z\u0131pla \u2022 Q/E ya da 1-2-3 renk \u2022 Sol t\u0131k boya at \u2022 Esc duraklat"
+  m_text: "A/D y\xFCr\xFC \u2022 W/Space z\u0131pla \u2022 Q/E ya da 1-2-3 renk \u2022 Sol t\u0131k boya at \u2022 Esc duraklat \u2022 M ses"
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
