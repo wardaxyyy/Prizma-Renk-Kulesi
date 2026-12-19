@@ -201,6 +201,14 @@ ile hesaplanır; her ekran oranında doğru çalışır.
 - Sonraki oyunda `RecordLine.Spawn` o yüksekliğe ekran genişliğinde altın bir çizgi ve dünya uzayında
   `TextMeshPro` "REKOR" etiketi çizer. Oyuncu çizgiyi geçince ses ve "Rekor yükseklik!" yazısı çıkar (bir kez).
 
+## 17. Zorluk ayarı (ders dışı ek)
+
+- `DifficultySettings` static sınıfı seçimi `PlayerPrefs` (`Zorluk`) içinde `int` olarak tutar. Her zorluk bir
+  `Preset` struct'ıdır: süre çarpanı, ek can, tehlike çarpanı.
+- `GameManager.Awake` süre ve canı, `TowerGenerator` testere ve renk değiştiren platform olasılığını bu
+  değerlerle hesaplar. Ana menüdeki buton `MenuManager.CycleDifficulty` ile Kolay → Normal → Zor arasında döner.
+- Menü butonu `PrizmaSceneBuilder` ile kurulur; `PrizmaCI.BuildMenu` yalnızca menü sahnesini yeniden üretir.
+
 ---
 
 ## Sunumda gelebilecek sorular

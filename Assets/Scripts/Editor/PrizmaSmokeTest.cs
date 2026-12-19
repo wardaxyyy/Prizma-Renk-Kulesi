@@ -14,6 +14,7 @@ public static class PrizmaSmokeTest
 {
     const string RunningKey = "PrizmaSmokeTest.Running";
     const string ExitKey = "PrizmaSmokeTest.ExitWhenDone";
+    public const string PrevDifficultyKey = "PrizmaSmokeTest.PrevDifficulty";
 
     static PrizmaSmokeTest()
     {
@@ -32,6 +33,9 @@ public static class PrizmaSmokeTest
         EditorSceneManager.OpenScene("Assets/Scenes/Oyun.unity");
         SessionState.SetBool(RunningKey, true);
         SessionState.SetBool(ExitKey, exitWhenDone);
+        // Testteki can/süre beklentileri Normal zorluğa göre: oyuncunun seçimi test bitince geri yüklenir
+        SessionState.SetInt(PrevDifficultyKey, (int)DifficultySettings.Current);
+        DifficultySettings.Current = Difficulty.Normal;
         EditorApplication.isPlaying = true;
     }
 

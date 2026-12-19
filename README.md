@@ -54,7 +54,15 @@ açar. Testereye çarparsa testereyi yok eder.
 
 ## Kurallar ve puanlama
 
-- **Başlangıç:** 100 sn süre, 3 can, 5 boya mermisi (en fazla 10).
+- **Başlangıç (Normal):** 100 sn süre, 3 can, 5 boya mermisi (en fazla 10).
+- **Zorluk** (ana menüdeki butonla seçilir, saklanır):
+
+  | | Süre | Can | Testere ve renk değiştiren platform |
+  |---|---|---|---|
+  | Kolay | 130 sn | 5 | yarı olasılık |
+  | Normal | 100 sn | 3 | normal |
+  | Zor | 80 sn | 2 | 1,5 kat olasılık |
+
 - **Boya damlası:** `puan = şekil çarpanı × (renk tutarsa +2, tutmazsa −1)`. Şekil çarpanı: Daire 1, Kare 2, Üçgen 3.
   Rengi tutan damla ayrıca **+1 boya** verir.
 - **Kombo:** art arda yakalanan doğru damlalar kazancı katlar: 1-3. damla x1, 4-6. damla **x2**, 7. damladan
@@ -102,7 +110,7 @@ prefablar, Animator, fizik materyali, zemin tile'ı, `AnaMenu` ve `Oyun` sahnele
 
 ## Otomatik test
 
-`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 32 kontrol çalıştırır:
+`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 33 kontrol çalıştırır:
 zemine iniş, zıplama yüksekliği, renk kuralı, damla puanları, eksi skor cezası, boya topu, testere, zıplama pedi,
 ekran sarma, duraklatma, kazanma, parçacık/puan yazısı, kombo, renk değiştiren platform, gökkuşağı damlası, oyun sonu istatistikleri, rekor yükseklik, ses sentezi ve müzik. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
 Komut satırından (Unity kapalıyken) çalıştırmak için:

@@ -41,6 +41,11 @@ public class SmokeTestRunner : MonoBehaviour
         GameManager gm = GameManager.Instance;
         PlayerColor pc = PlayerColor.Instance;
         Check(gm != null && pc != null, "Singletonlar hazır");
+        DifficultySettings.Preset easy = DifficultySettings.For(Difficulty.Kolay), hard = DifficultySettings.For(Difficulty.Zor);
+        Check(gm != null && gm.Lives == 3 && Mathf.Abs(gm.TimeLeft - 100f) < 1f
+              && easy.timeMultiplier > 1f && easy.extraLives > 0 && easy.hazardMultiplier < 1f
+              && hard.timeMultiplier < 1f && hard.extraLives < 0 && hard.hazardMultiplier > 1f,
+              "Zorluk: Normal 100 sn / 3 can; Kolay daha uzun ve güvenli, Zor daha kısa ve tehlikeli", $"(can {gm?.Lives}, süre {gm?.TimeLeft:F0})");
         if (gm == null || pc == null) { Finish(); yield break; }
 
         Transform player = pc.transform;
@@ -267,6 +272,9 @@ public class SmokeTestRunner : MonoBehaviour
 
     void Finish()
     {
+        int previous = SessionState.GetInt("PrizmaSmokeTest.PrevDifficulty", -1);
+        if (previous >= 0) DifficultySettings.Current = (Difficulty)previous;
+
         string summary = $"[SMOKE] SONUC: {passed} gecti, {failures.Count} kaldi" +
                          (failures.Count > 0 ? " -> " + string.Join(", ", failures) : "");
         if (failures.Count > 0) Debug.LogError(summary); else Debug.Log(summary);
