@@ -13,6 +13,28 @@ public class CameraFollow : MonoBehaviour
 
     float velocityY;
 
+    static CameraFollow instance;
+    float baseX;
+    float shakeEnd;
+    float shakeDuration = 1f;
+    float shakeMagnitude;
+
+    void Awake()
+    {
+        instance = this;
+        baseX = transform.position.x;
+    }
+
+    /// <summary>Kamerayı kısa süre yatayda titretir (hasar alınca).</summary>
+    public static void Shake(float duration = 0.25f, float magnitude = 0.2f)
+    {
+        if (instance == null) return;
+        // Gerçek zaman: oyun bitip timeScale 0 olsa da sarsıntı söner
+        instance.shakeEnd = Time.unscaledTime + duration;
+        instance.shakeDuration = duration;
+        instance.shakeMagnitude = magnitude;
+    }
+
     void LateUpdate()
     {
         if (target == null) return;
@@ -20,6 +42,8 @@ public class CameraFollow : MonoBehaviour
         float targetY = Mathf.Max(minY, target.position.y + verticalOffset);
         Vector3 position = transform.position;
         position.y = Mathf.SmoothDamp(position.y, targetY, ref velocityY, smoothTime);
+        float shake = Mathf.Max(0f, shakeEnd - Time.unscaledTime) / shakeDuration;
+        position.x = baseX + Random.Range(-1f, 1f) * shakeMagnitude * shake;
         transform.position = position;
     }
 }

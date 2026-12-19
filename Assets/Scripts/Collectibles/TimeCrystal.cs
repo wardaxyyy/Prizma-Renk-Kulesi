@@ -24,5 +24,8 @@ public class TimeCrystal : Collectible
     protected override void OnCollected(GameManager gm, Collider2D player)
     {
         gm.AddTime(bonusSeconds);
+        Sfx.Play(SfxType.Pickup);
+        PaintBurst.Spawn(transform.position, new Color(0.4f, 0.85f, 1f));
+        FloatingText.Spawn(transform.position, $"+{bonusSeconds:0} sn", new Color(0.4f, 0.85f, 1f));
     }
 }

@@ -55,6 +55,7 @@ public class PlayerColor : MonoBehaviour
 
     public void SetColor(ColorType color)
     {
+        if (color != Current) Sfx.Play(SfxType.Color); // açılıştaki ilk atamada ses çıkmasın
         Current = color;
         bodyRenderer.color = ColorPalette.ToColor(color);
         ColorChanged?.Invoke(color);

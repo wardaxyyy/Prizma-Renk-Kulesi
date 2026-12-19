@@ -44,6 +44,7 @@ public class PlayerContact : MonoBehaviour
         if (Time.time < invulnerableUntil || gm == null || !gm.IsPlaying) return;
 
         invulnerableUntil = Time.time + invulnerableDuration;
+        PaintBurst.Spawn(transform.position, FloatingText.Bad, 14, 5f);
         gm.LoseLife(reason);
         Respawn();
     }

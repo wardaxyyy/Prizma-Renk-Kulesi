@@ -52,6 +52,8 @@ public class SawEnemy : MonoBehaviour, IPaintable
     public void Paint(ColorType color)
     {
         if (GameManager.Instance != null) GameManager.Instance.AddScore(destroyScore);
+        PaintBurst.Spawn(transform.position, ColorPalette.ToColor(color), 16, 5f);
+        FloatingText.Spawn(transform.position, FloatingText.Signed(destroyScore), FloatingText.Good);
         Destroy(gameObject);
     }
 }

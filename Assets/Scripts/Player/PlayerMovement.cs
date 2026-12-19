@@ -81,6 +81,7 @@ public class PlayerMovement : MonoBehaviour
             playerRB2D.linearVelocity = new Vector2(playerRB2D.linearVelocity.x, 0f);
             // Impulse: kuvveti tek seferde uygular (Force modu ise kuvveti zamana yayar)
             playerRB2D.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            Sfx.Play(SfxType.Jump);
             nextJumpTime = Time.timeSinceLevelLoad + jumpFreq;
             lastJumpPressTime = float.NegativeInfinity;
             lastGroundedTime = float.NegativeInfinity;

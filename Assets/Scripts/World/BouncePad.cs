@@ -17,5 +17,6 @@ public class BouncePad : MonoBehaviour
         if (body == null || body.position.y < transform.position.y) return; // yalnızca üstten gelince
 
         body.linearVelocity = new Vector2(body.linearVelocity.x, bounceSpeed);
+        Sfx.Play(SfxType.Bounce);
     }
 }

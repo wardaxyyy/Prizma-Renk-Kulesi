@@ -83,6 +83,12 @@ public class SmokeTestRunner : MonoBehaviour
         SpawnDropOnPlayer(spawner.objects.First(d => d.shapeType == ShapeType.Ucgen), pc.Current, player);
         yield return new WaitForSeconds(0.2f);
         Check(gm.Score == score0 + 6 && gm.Ammo == ammo0 + 1, "Rengi tutan üçgen: +6 puan, +1 boya", $"(skor {score0}->{gm.Score}, boya {ammo0}->{gm.Ammo})");
+        Check(FindObjectsByType<PaintBurst>(FindObjectsSortMode.None).Length > 0
+              && FindObjectsByType<FloatingText>(FindObjectsSortMode.None).Any(t => t.GetComponent<TMPro.TextMeshPro>().text == "+6"),
+              "Damla toplanınca sıçrama ve +6 yazısı çıkar");
+        Shot("02b_geri_bildirim");
+        Check(System.Enum.GetValues(typeof(SfxType)).Cast<SfxType>().All(t => { var c = Sfx.GetClip(t); var d = new float[c.samples]; c.GetData(d, 0); return d.Max(Mathf.Abs) > 0.05f; }),
+              "Tüm ses efektleri sentezlenir ve sessiz değildir");
         score0 = gm.Score;
         SpawnDropOnPlayer(spawner.objects.First(d => d.shapeType == ShapeType.Kare), colored.PlatformColor, player);
         yield return new WaitForSeconds(0.2f);

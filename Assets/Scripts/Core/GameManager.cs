@@ -144,6 +144,8 @@ public class GameManager : MonoBehaviour
     {
         if (!IsPlaying) return;
         Lives--;
+        Sfx.Play(SfxType.Hurt);
+        CameraFollow.Shake();
         RefreshHud();
         if (Lives <= 0) EndGame(false, reason);
     }
@@ -155,6 +157,7 @@ public class GameManager : MonoBehaviour
         if (!IsPlaying) return;
         State = won ? GameState.Won : GameState.GameOver;
         Time.timeScale = 0f;
+        Sfx.Play(won ? SfxType.Win : SfxType.Lose);
 
         int timeBonus = won ? Mathf.CeilToInt(TimeLeft) * timeBonusPerSecond : 0;
         Score += timeBonus;

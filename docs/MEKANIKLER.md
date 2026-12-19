@@ -162,6 +162,18 @@ ile hesaplanır; her ekran oranında doğru çalışır.
 - Dersteki `Saw` animasyonla hareket ediyordu. Projede `SawEnemy` kinematic gövdeyle `MovePosition` +
   `Mathf.PingPong` kullanır. Böylece konum kodla ayarlanabilir ve `TowerGenerator` her testereye farklı hız verebilir.
 
+## 14. Geri bildirim: ses, parçacık, puan yazısı, kamera sarsıntısı (ders dışı ek)
+
+- **`Sfx`** static sınıftır (MonoBehaviour değil). İlk çağrıda `DontDestroyOnLoad` bir `AudioSource` oluşturur ve
+  `PlayOneShot` ile çalar. Sesler dosyadan gelmez: `AudioClip.Create` + `SetData` ile 44,1 kHz örnek dizisi
+  doldurulur. Kare dalga `Mathf.Sign(Mathf.Sin(2πft))`, sönüm zarfı ise `(1 - t / süre)` çarpanıdır. Üretilen klip
+  `Dictionary` içinde önbelleğe alınır.
+- **`PaintBurst`**: `Spawn` her parçacık için bir `SpriteRenderer` oluşturur. `Update` içinde hıza
+  `Physics2D.gravity * Time.deltaTime` eklenir (Euler integrasyonu), alfa ömre göre azalır, ömür bitince `Destroy`.
+- **`FloatingText`**: dünya uzayında `TextMeshPro` (UI değil, `TMP_Text`'in 3B sürümü). Yükselir ve solar.
+- **Kamera sarsıntısı**: `CameraFollow.Shake` yatay konuma rastgele ofset ekler. Ofset kalan süreyle orantılı küçülür.
+  `Time.unscaledTime` kullanılır; oyun bitip `timeScale = 0` olsa da sarsıntı söner.
+
 ---
 
 ## Sunumda gelebilecek sorular
@@ -223,6 +235,15 @@ olmaları ortaktır.
 C: `Prizma → Oyunu Kur` editör aracı (`PrizmaSceneBuilder`) sahneleri, prefabları, Animator'ı, tag ve katmanı
 koddan kurar. Sonuç normal Unity asset'idir; Inspector'dan düzenlenebilir. Avantajı: kurulum tekrarlanabilir ve
 elle yapılan bağlantı hataları oluşmaz.
+
+**S: Ses dosyası olmadan sesler nereden geliyor?**
+C: `Sfx` her efekti koddan sentezler: örnek dizisi `float[]` içinde hesaplanır ve `AudioClip.Create` +
+`SetData` ile klibe yazılır. Frekans kayan seslerde faz biriktirilir (`phase += f / örnekleme hızı`).
+Böylece frekans değişirken dalga kopmaz ve tık sesi oluşmaz.
+
+**S: Parçacıklar için neden ParticleSystem kullanmadınız?**
+C: Projede ParticleSystem modülü yok. Sıçrama için 8-16 kare yeterli. Her parçacık kendi hızını tutar, yerçekimi
+`Update` içinde elle uygulanır. Bu da dersteki `Time.deltaTime` ile kare hızından bağımsız hareketin bir örneği.
 
 **S: PlayerPrefs nerede saklanır?**
 C: Windows'ta kayıt defterinde (`HKCU\Software\<Şirket>\<Ürün>`). Küçük ayar ve skor verisi içindir; şifrelenmez.

@@ -33,6 +33,8 @@ açar. Testereye çarparsa testereyi yok eder.
 | **Platformla damla arasında seçim** | Damla puanı yakalandığı anda, oyuncunun **o anki** rengine göre hesaplanır. Platform için seçilen renk, damla için yanlış renk olabilir. |
 | **Dünyayı boyamak** | Boya topu `IPaintable` arayüzüyle çalışır. Platform yeniden boyanır (kendi yolunu açarsın), testere yok olur. |
 | **Her oyunda yeni kule** | `TowerGenerator` kuleyi her oyunda prosedürel olarak üretir ve kuleyi geçilebilir tutan kurallar uygular. |
+| **Kodla sentezlenen ses** | Projede ses dosyası yok. `Sfx` 11 efekti (zıplama, renk, doğru/yanlış damla, atış, sıçrama, hasar, kazanma...) kare/sinüs dalga ve gürültüden örnek örnek üretir. |
+| **Anlık geri bildirim** | Damla toplanınca damla renginde boya parçacıkları saçılır ve `+6` / `-2` yazısı yükselir. Hasar alınca kamera sarsılır. Oyuncu rengin tutup tutmadığını HUD'a bakmadan anlar. |
 | **Hazır asset yok** | Tüm sprite'lar `Tools/SpriteGenerator` içindeki betikle **koddan** üretilir. Sahneler, prefablar ve Animator da editör aracıyla koddan kurulur. |
 
 ## Kontroller
@@ -79,13 +81,19 @@ prefablar, Animator, fizik materyali, zemin tile'ı, `AnaMenu` ve `Oyun` sahnele
 > sıfırdan üretir; sahnede elle yapılan değişiklikler kaybolur.
 
 **Build almak için:** File → Build Profiles → Windows → Build. Sahne sırası kurulum aracında ayarlanır:
-0 = AnaMenu, 1 = Oyun.
+0 = AnaMenu, 1 = Oyun. Komut satırından (Unity kapalıyken):
+
+```powershell
+& "C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe" -batchmode -quit -projectPath . -executeMethod PrizmaCI.BuildWindows -logFile build.log
+```
+
+Çıktı: `Builds/Windows/PrizmaRenkKulesi.exe` (yaklaşık 93 MB, klasörün tamamıyla birlikte dağıtılır).
 
 ## Otomatik test
 
-`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 22 kontrol çalıştırır:
+`Prizma → Duman Testini Çalıştır` menüsü `Oyun` sahnesini Play modunda açar ve 24 kontrol çalıştırır:
 zemine iniş, zıplama yüksekliği, renk kuralı, damla puanları, eksi skor cezası, boya topu, testere, zıplama pedi,
-ekran sarma, duraklatma ve kazanma. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
+ekran sarma, duraklatma, kazanma, parçacık/puan yazısı ve ses sentezi. Sonuçlar Console'a `[SMOKE]` önekiyle yazılır.
 Komut satırından (Unity kapalıyken) çalıştırmak için:
 
 ```powershell
@@ -105,6 +113,7 @@ Assets/
     ├── Combat/             # PlayerThrow, PaintOrb, SawEnemy
     ├── Collectibles/       # Collectible (abstract), PaintDrop, TimeCrystal, Checkpoint, GoalPrism
     ├── World/              # ColorPlatform, BouncePad, TowerGenerator, DropSpawner, CameraFollow, Starfield
+    ├── Feedback/           # Sfx (sentez ses), PaintBurst (parçacık), FloatingText (puan yazısı)
     ├── UI/                 # MenuManager
     └── Editor/             # PrizmaSceneBuilder (kurulum menüsü), SpriteImportSettings
 docs/

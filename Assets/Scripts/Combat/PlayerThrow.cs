@@ -44,5 +44,6 @@ public class PlayerThrow : MonoBehaviour
 
         PaintOrb orb = Instantiate(throwableObject, barrel.position, Quaternion.identity);
         orb.Launch(playerColor.Current, direction * throwForce);
+        Sfx.Play(SfxType.Throw);
     }
 }

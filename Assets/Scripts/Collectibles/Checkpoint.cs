@@ -24,5 +24,7 @@ public class Checkpoint : Collectible
         if (contact != null) contact.SetCheckpoint(transform.position);
         flagRenderer.color = activeColor;
         gm.AddScore(score);
+        Sfx.Play(SfxType.Pickup);
+        FloatingText.Spawn(transform.position, "Kontrol noktası", activeColor);
     }
 }

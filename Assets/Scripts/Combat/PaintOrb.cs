@@ -53,6 +53,8 @@ public class PaintOrb : MonoBehaviour
     void Splash()
     {
         splashed = true;
+        PaintBurst.Spawn(transform.position, ColorPalette.ToColor(PaintColor), 8, 3f);
+        Sfx.Play(SfxType.Splash);
         Destroy(gameObject);
     }
 }
