@@ -15,6 +15,7 @@ public class MenuManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         helpPanel.SetActive(false);
+        Sfx.StartMusic();
         RefreshHighScore();
     }
 
